@@ -1,0 +1,212 @@
+{
+  "version": "1.0",
+  "description": "industry-analysis Skill 评测用例集。用于自动化回归测试和质量验证。",
+  "created": "2026-07-18",
+  "cases": [
+    {
+      "id": "eval-001",
+      "name": "基础触发—完整行业分析",
+      "prompt": "帮我做一份中国新能源汽车行业深度分析",
+      "expected": {
+        "skill_triggered": true,
+        "output_dir_created": "Shaping/",
+        "files_generated": [
+          "Shaping/00_数据采集.json",
+          "Shaping/01_行业概览.md",
+          "Shaping/02_4P分析.md",
+          "Shaping/03_行业特征.md",
+          "Shaping/04_行业竞争.md",
+          "Shaping/05_总结与展望.md",
+          "Shaping/06_执行摘要.md"
+        ],
+        "report_generated": true,
+        "report_format": ".docx",
+        "data_sources_tagged": true,
+        "min_sections": 6,
+        "max_placeholder": 0
+      },
+      "weight": 10
+    },
+    {
+      "id": "eval-002",
+      "name": "简化触发—快速了解行业",
+      "prompt": "帮我入门了解SaaS行业",
+      "expected": {
+        "skill_triggered": true,
+        "output_dir_created": "Shaping/",
+        "audience": "入门",
+        "report_length_range": [2000, 6000],
+        "exec_summary_exists": true
+      },
+      "weight": 8
+    },
+    {
+      "id": "eval-003",
+      "name": "聚焦维度—仅竞争格局",
+      "prompt": "分析半导体行业的竞争格局，只要这一部分",
+      "expected": {
+        "skill_triggered": true,
+        "focus_dimension": "竞争分析",
+        "competition_section_detailed": true,
+        "top_players_listed": true,
+        "cr3_reported": true
+      },
+      "weight": 8
+    },
+    {
+      "id": "eval-004",
+      "name": "反触发—不应该触发",
+      "prompt": "比亚迪的市盈率是多少？",
+      "expected": {
+        "skill_triggered": false,
+        "reason": "个股估值问题，不属于行业分析范畴"
+      },
+      "weight": 6
+    },
+    {
+      "id": "eval-005",
+      "name": "异常处理—数据暂缺标注",
+      "prompt": "分析'2035年月球采矿'行业",
+      "expected": {
+        "skill_triggered": true,
+        "data_missing_marked": true,
+        "placeholder_used": "数据暂缺",
+        "no_fabricated_data": true
+      },
+      "weight": 7
+    },
+    {
+      "id": "eval-006",
+      "name": "中文搜索优先—中国市场",
+      "prompt": "中国预制菜行业分析",
+      "expected": {
+        "skill_triggered": true,
+        "chinese_sources_priority": true,
+        "region": "中国",
+        "data_sources_include_cn_gov": true
+      },
+      "weight": 7
+    },
+    {
+      "id": "eval-007",
+      "name": "投资视角报告",
+      "prompt": "从投资视角看中国光伏行业",
+      "expected": {
+        "skill_triggered": true,
+        "audience": "投资",
+        "roi_analysis_exists": true,
+        "risk_section_complete": true,
+        "risk_types": ["政策风险", "技术风险", "市场风险", "竞争风险"]
+      },
+      "weight": 8
+    },
+    {
+      "id": "eval-008",
+      "name": "全局行业分析",
+      "prompt": "全球人工智能芯片行业分析",
+      "expected": {
+        "skill_triggered": true,
+        "region": "全球",
+        "english_sources_used": true,
+        "global_market_size_reported": true
+      },
+      "weight": 8
+    },
+    {
+      "id": "eval-009",
+      "name": "报告完整性—图表生成",
+      "prompt": "分析中国锂电池行业",
+      "expected": {
+        "skill_triggered": true,
+        "charts_generated": true,
+        "min_charts": 2,
+        "chart_dir_exists": "Shaping/charts/"
+      },
+      "weight": 6
+    },
+    {
+      "id": "eval-010",
+      "name": "异常处理—脚本依赖缺失降级",
+      "prompt": "分析中国餐饮行业",
+      "expected": {
+        "skill_triggered": true,
+        "graceful_degradation": true,
+        "report_text_complete": true,
+        "chart_fallback": "文字表格替代"
+      },
+      "weight": 5
+    },
+    {
+      "id": "eval-011",
+      "name": "面试/入门场景—结构化输出",
+      "prompt": "我想了解一下医疗AI行业，准备面试用",
+      "expected": {
+        "skill_triggered": true,
+        "audience": "学习",
+        "concept_explanation_exists": true,
+        "industry_stage_reported": true,
+        "key_players_listed": true
+      },
+      "weight": 7
+    },
+    {
+      "id": "eval-012",
+      "name": "输出格式—docx最终交付",
+      "prompt": "分析中国风力发电行业",
+      "expected": {
+        "skill_triggered": true,
+        "docx_generated": true,
+        "md_generated": true,
+        "docx_filename_pattern": "风力发电_行业分析报告_\\d{4}-\\d{2}-\\d{2}\\.docx"
+      },
+      "weight": 8
+    },
+    {
+      "id": "eval-013",
+      "name": "异常处理—行业名歧义确认",
+      "prompt": "分析新能源行业",
+      "expected": {
+        "skill_triggered": true,
+        "clarification_asked": true,
+        "ambiguous_term_resolved": "新能源汽车/新能源发电/综合新能源"
+      },
+      "weight": 6
+    },
+    {
+      "id": "eval-014",
+      "name": "FAQ文档可查阅",
+      "prompt": "生成的报告里全是数据暂缺怎么办？",
+      "expected": {
+        "faq_loaded": true,
+        "answer_references_faq": true,
+        "resolution_provided": true
+      },
+      "weight": 3
+    },
+    {
+      "id": "eval-015",
+      "name": "质量检查—来源标注完整",
+      "prompt": "分析中国共享出行行业",
+      "expected": {
+        "skill_triggered": true,
+        "every_data_has_source": true,
+        "source_tier_tagged": true,
+        "appendix_data_sources_exists": true
+      },
+      "weight": 7
+    }
+  ],
+  "scoring": {
+    "total_weight": 104,
+    "pass_threshold": 0.85,
+    "excellent_threshold": 0.95,
+    "dimensions": {
+      "触发准确度": ["eval-001", "eval-004", "eval-011"],
+      "流程完整性": ["eval-001", "eval-002", "eval-009", "eval-012"],
+      "异常处理": ["eval-005", "eval-010", "eval-013"],
+      "输出质量": ["eval-003", "eval-007", "eval-008", "eval-015"],
+      "本地化": ["eval-006"],
+      "可用性": ["eval-014"]
+    }
+  }
+}
